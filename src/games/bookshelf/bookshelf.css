@@ -1,0 +1,244 @@
+/* ==========================================================
+   Bookshelf — the shell game's spec-sheet chrome around a
+   technical drawing: white sheet, blue ink, real books.
+   Reuses the sg-* header, frame and footer classes.
+   ========================================================== */
+
+.bs-root {
+  --blue: #2f5bd3;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(360px, 1fr) auto auto;
+  background: var(--paper);
+}
+
+/* ---------- Header: sort tabs ---------- */
+
+.bs-sort {
+  grid-column: 7 / span 6;
+  justify-self: end;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.bs-sort > .meta:first-child {
+  color: var(--ink-3);
+}
+.bs-sort button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.bs-sort button:hover,
+.bs-sort button.is-now {
+  color: var(--red);
+}
+
+/* ---------- Stage: the drawing sheet ---------- */
+
+.bs-stage {
+  margin-top: 18px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(47, 91, 211, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 91, 211, 0.16) 1px, transparent 1px),
+    linear-gradient(rgba(47, 91, 211, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 91, 211, 0.07) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: center center;
+  outline: 1px solid rgba(47, 91, 211, 0.35);
+}
+.bs-stage canvas {
+  touch-action: pan-y;
+}
+.bs-stage .sg-frame {
+  inset: 0;
+}
+.bs-fig {
+  left: 14px;
+  top: 12px;
+  color: var(--blue);
+}
+.bs-block {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  border-left: 1px solid rgba(47, 91, 211, 0.35);
+  border-bottom: 1px solid rgba(47, 91, 211, 0.35);
+  color: var(--blue);
+  font-size: 10px;
+}
+.bs-block span {
+  padding: 6px 12px;
+}
+.bs-block span:nth-child(odd) {
+  border-right: 1px solid rgba(47, 91, 211, 0.35);
+}
+.bs-block span:nth-child(-n + 2) {
+  border-bottom: 1px solid rgba(47, 91, 211, 0.35);
+}
+
+.bs-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.bs-loader p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* ---------- Book list ---------- */
+
+.bs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px var(--margin) 0;
+  padding: 0;
+  list-style: none;
+}
+.bs-list button {
+  padding: 6px 10px;
+  border: 1px solid var(--hair);
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+.bs-list button span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.bs-list button:hover {
+  border-color: var(--ink);
+}
+.bs-list button.is-now {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.bs-list button.is-now span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---------- Footer: the picked book ---------- */
+
+.bs-foot {
+  padding-top: 18px;
+}
+.bs-foot .sg-foot-row {
+  align-items: start;
+}
+.bs-status {
+  grid-column: 1 / span 5;
+}
+.bs-kicker {
+  margin: 0 0 8px;
+  color: var(--red);
+}
+.bs-link {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+.bs-link:hover {
+  color: var(--red);
+}
+.bs-notes {
+  grid-column: 6 / span 4;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bs-notes li {
+  display: grid;
+  grid-template-columns: 3ch 1fr;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hair);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.bs-notes .meta {
+  color: var(--blue);
+  padding-top: 2px;
+}
+.bs-actions {
+  grid-column: 10 / span 3;
+  display: grid;
+  justify-items: end;
+  gap: 12px;
+}
+.bs-actions .sg-cta {
+  grid-column: auto;
+}
+.bs-back {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.bs-back:hover {
+  color: var(--red);
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 860px) {
+  .bs-sort {
+    grid-column: 3 / span 10;
+    gap: 12px;
+  }
+  .bs-status {
+    grid-column: 1 / -1;
+  }
+  .bs-notes {
+    grid-column: 1 / span 7;
+    margin-top: 16px;
+  }
+  .bs-actions {
+    grid-column: 8 / span 5;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .bs-root {
+    grid-template-rows: auto 340px auto auto;
+  }
+  .bs-sort > .meta:first-child,
+  .bs-block {
+    display: none;
+  }
+  .bs-sort {
+    grid-column: 3 / -1;
+  }
+  .bs-notes,
+  .bs-actions {
+    grid-column: 1 / -1;
+  }
+  .bs-actions {
+    justify-items: stretch;
+  }
+  .bs-actions .sg-cta {
+    justify-self: stretch;
+    margin-top: 0;
+  }
+  .bs-back {
+    justify-self: start;
+  }
+}

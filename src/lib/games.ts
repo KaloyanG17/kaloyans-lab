@@ -9,6 +9,8 @@ export interface GameEntry {
   /** Accent used for the card glow on the lab index. */
   accent: string;
   year: number;
+  /** Word on the index's status column; defaults to "Play". */
+  cta?: string;
 }
 
 /**
@@ -26,13 +28,14 @@ export const games: GameEntry[] = [
     accent: "#ff3b1f",
   },
   {
-    slug: "coming-soon-1",
-    title: "Next experiment",
-    tagline: "Something new is being built in the lab.",
-    tags: ["WIP"],
-    status: "soon",
+    slug: "bookshelf",
+    title: "Bookshelf",
+    tagline: "The books that shaped how I work, as a 3D shelf on a technical drawing. Sort it, pull a book, open it.",
+    tags: ["3D", "React Three Fiber", "Reading"],
+    status: "live",
     year: 2026,
-    accent: "#3d5afe",
+    accent: "#2f5bd3",
+    cta: "Open",
   },
   {
     slug: "coming-soon-2",

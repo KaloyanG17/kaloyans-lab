@@ -39,7 +39,7 @@ function Row({ game, index }: { game: GameEntry; index: number }) {
         <span className="row-status">
           {live ? (
             <>
-              Play <span className="row-arrow">→</span>
+              {game.cta ?? "Play"} <span className="row-arrow">→</span>
             </>
           ) : (
             "Soon"
